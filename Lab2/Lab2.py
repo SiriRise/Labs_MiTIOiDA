@@ -4,10 +4,6 @@ import matplotlib.pyplot as plt
 
 
 def linear_search(arr):
-    """Одномерный последовательный поиск максимума в массиве."""
-    if not arr:
-        raise ValueError("Массив не должен быть пустым")
-
     start = time.perf_counter()
     max_val = arr[0]
     max_idx = 0
@@ -24,9 +20,6 @@ def linear_search(arr):
 
 
 def genetic_algorithm(arr, pop_size=20, generations=30, mutation_rate=0.1, seed=None):
-    """Поиск максимума в массиве с помощью генетического алгоритма."""
-    if not arr:
-        raise ValueError("Массив не должен быть пустым")
     if seed is not None:
         random.seed(seed)
 
@@ -48,7 +41,7 @@ def genetic_algorithm(arr, pop_size=20, generations=30, mutation_rate=0.1, seed=
         history_best.append(best_val)
         history_avg.append(avg_val)
 
-        new_pop = [population[0]]  # элитизм: сохраняем лучшую особь
+        new_pop = [population[0]]
         top_half = population[:max(2, pop_size // 2)]
 
         while len(new_pop) < pop_size:
